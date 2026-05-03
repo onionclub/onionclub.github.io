@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Library — Ness Hub</title>
+<style>
+@font-face{font-family:"Cinzel Decorative";src:url("assets/fonts/CinzelDecorative-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Cinzel Decorative";src:url("assets/fonts/CinzelDecorative-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Cinzel Decorative";src:url("assets/fonts/CinzelDecorative-Black.ttf") format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:"SUSE Mono";src:url("assets/fonts/SUSEMono-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"SUSE Mono";src:url("assets/fonts/SUSEMono-Italic-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+
+/* Heartbeat pulse between brand and nav */
+.header-pulse{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:0 8px;height:20px;overflow:visible;
+}
+.header-pulse svg{width:100%;height:20px}
+.header-pulse .pulse-line{
+  stroke:var(--terracotta);stroke-width:1;fill:none;
+  opacity:.4;
+}
+.header-pulse .pulse-dot{
+  fill:var(--terracotta);opacity:.7;
+  animation:h-pulse 3.6s ease-in-out infinite;
+}
+@keyframes h-pulse{
+  0%,100%{opacity:.25;r:1.8}
+  50%{opacity:.85;r:3}
+}
+</style>
+<style>
+:root{
+  --bone:#FCF9F2;--charcoal:#2A2622;--charcoal-soft:#5A544D;
+  --terracotta:#C26A4A;--terracotta-deep:#A85638;
+  --aegean:#2B5F8A;--aegean-deep:#21496B;
+  --hairline:rgba(42,38,34,0.18);
+  --font-display:"Cinzel Decorative",Georgia,serif;
+  --font-body:"SUSE Mono",system-ui,sans-serif;
+  --font-mono:"SUSE Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.6,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bone);color:var(--charcoal);
+  font-family:var(--font-body);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* Depth layers */
+.layer-marble{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('assets/marble-meander-bg.png') center/800px repeat;opacity:0.12;mix-blend-mode:multiply}
+.layer-mandala{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.layer-mandala img{width:160vmin;height:160vmin;object-fit:contain;opacity:0.12;mix-blend-mode:multiply;animation:r 240s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#rain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0.08}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse 1100px 400px at 18% 20%,rgba(120,118,110,0.06),transparent 60%),
+    radial-gradient(ellipse 800px 320px at 75% 55%,rgba(140,138,128,0.05),transparent 60%);
+  mix-blend-mode:multiply}
+main,header,footer{position:relative;z-index:10}
+
+/* Header */
+header.top{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;padding:16px 32px;
+  background:linear-gradient(to bottom,rgba(252,249,242,0.92),rgba(252,249,242,0));
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--charcoal)}
+.brand img{width:28px;height:28px;display:block;filter:contrast(1.1)}
+.brand-name{font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;line-height:1;white-space:nowrap}
+nav.top-nav{display:flex;gap:24px;align-items:center}
+nav.top-nav a{font-family:var(--font-mono);font-size:11px;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--charcoal);text-decoration:none;
+  border-bottom:1px solid transparent;padding-bottom:2px;transition:color 200ms var(--ease),border-color 200ms var(--ease)}
+nav.top-nav a:hover{color:var(--terracotta);border-color:var(--terracotta)}
+nav.top-nav a.cta{color:var(--terracotta)}
+nav.top-nav a.cta:hover{border-color:var(--aegean);color:var(--aegean)}
+nav.top-nav a.active{border-bottom-color:var(--aegean);color:var(--aegean)}
+
+/* Page content */
+.page{max-width:960px;margin:0 auto;padding:140px 32px 80px}
+.page-meta{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.28em;color:var(--aegean);
+  display:flex;align-items:center;gap:14px;margin-bottom:20px;
+}
+.page-meta::before{content:"";width:32px;height:1px;background:var(--aegean)}
+.page h1{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(48px,6vw,96px);line-height:.9;letter-spacing:-0.03em;
+  text-transform:uppercase;margin:0 0 20px;
+}
+.page-lede{
+  font-family:var(--font-display);font-style:italic;font-size:20px;
+  line-height:1.5;color:var(--charcoal-soft);max-width:52ch;margin:0 0 48px;
+}
+
+/* Autopsy cards */
+.autopsies{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:640px){.autopsies{grid-template-columns:1fr 1fr}}
+
+.a-card{
+  position:relative;background:var(--bone);
+  border:1px solid var(--charcoal);padding:28px 28px 28px 28px;
+  text-decoration:none;color:var(--charcoal);overflow:hidden;
+  transition:transform 250ms var(--ease),box-shadow 250ms var(--ease);
+}
+.a-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--aegean);box-shadow:0 0 8px rgba(43,95,138,.6);
+  transform:scaleY(0);transform-origin:top;transition:transform 350ms var(--ease);
+}
+.a-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 24px -10px rgba(43,95,138,0.22),0 4px 10px -2px rgba(42,38,34,.10);
+}
+.a-card:hover::before{transform:scaleY(1)}
+.a-meta{
+  font-family:var(--font-mono);font-size:10px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--aegean);
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;opacity:.7;
+}
+.a-num{color:var(--terracotta)}
+.a-title{
+  font-family:var(--font-display);font-weight:500;font-size:22px;
+  line-height:1.2;letter-spacing:-0.01em;margin:0 0 12px;
+  transition:color 200ms var(--ease);
+}
+.a-card:hover .a-title{color:var(--terracotta)}
+.a-blurb{
+  font-family:var(--font-body);font-size:14px;line-height:1.6;
+  color:var(--charcoal);opacity:.75;margin:0 0 20px;
+}
+.a-link{
+  font-family:var(--font-mono);font-size:10px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--aegean);
+  border-bottom:1px solid transparent;padding-bottom:1px;
+  transition:border-color 200ms var(--ease),color 200ms var(--ease);
+  display:inline-block;
+}
+.a-card:hover .a-link{border-color:var(--aegean)}
+
+/* Connector trace */
+.autopsies-trace{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:40px;overflow:visible;
+}
+.autopsies-trace .line{width:1px;height:100%;background:var(--aegean);opacity:.4;
+  box-shadow:0 0 6px rgba(43,95,138,.5)}
+.autopsies-trace .dot{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:var(--aegean);box-shadow:0 0 10px rgba(43,95,138,.9);
+  animation:adot 3s ease-in-out infinite;
+}
+@keyframes adot{0%,100%{transform:translateY(-16px);opacity:.5}50%{transform:translateY(16px);opacity:1}}
+
+/* Reading CTA */
+.reading-cta{
+  margin-top:48px;padding-top:32px;border-top:1px solid var(--hairline);
+  display:flex;align-items:center;gap:20px;
+}
+.reading-cta-text{
+  font-family:var(--font-display);font-style:italic;font-size:18px;
+  color:var(--charcoal-soft);line-height:1.4;
+}
+.reading-cta-link{
+  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;
+  color:var(--aegean);text-decoration:none;
+  border-bottom:1px solid transparent;padding-bottom:2px;
+  transition:color 200ms var(--ease),border-color 200ms var(--ease);
+}
+.reading-cta-link:hover{color:var(--terracotta);border-color:var(--terracotta)}
+.reading-cta-link::after{content:"→"}
+
+/* Footer */
+footer.bottom{
+  position:relative;z-index:10;
+  padding:24px 32px 36px;max-width:960px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--hairline);
+}
+footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--charcoal-soft)}
+
+.reveal{opacity:0;transform:translateY(8px);transition:opacity 500ms var(--ease),transform 500ms var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  #rain{display:none}.layer-mandala img{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="layer-marble" aria-hidden="true"></div>
+<div class="layer-mandala" aria-hidden="true"><img src="assets/logo-mandala-transparent.png" alt=""/></div>
+<canvas id="rain"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/logo-mandala-transparent.png" alt=""/><span class="brand-name">Ness · Hub</span></a>
+
+  <div class="header-pulse" aria-hidden="true">
+    <svg viewBox="0 0 1000 20" preserveAspectRatio="none">
+      <path class="pulse-line" d="M0 10 L40 10 Q50 7 60 10 L75 10 L80 13 L84 0 L88 16 L92 10 L107 10 Q120 6 132 10 L250 10 L290 10 Q300 7 310 10 L325 10 L330 13 L334 0 L338 16 L342 10 L357 10 Q370 6 382 10 L500 10 L540 10 Q550 7 560 10 L575 10 L580 13 L584 0 L588 16 L592 10 L607 10 Q620 6 632 10 L750 10 L790 10 Q800 7 810 10 L825 10 L830 13 L834 0 L838 16 L842 10 L857 10 Q870 6 882 10 L1000 10"/>
+      <circle class="pulse-dot" cx="0" cy="10" r="2">
+        <animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 L40 0 Q50 -3 60 0 L75 0 L80 3 L84 -10 L88 6 L92 0 L107 0 Q120 -4 132 0 L250 0 L290 0 Q300 -3 310 0 L325 0 L330 3 L334 -10 L338 6 L342 0 L357 0 Q370 -4 382 0 L500 0 L540 0 Q550 -3 560 0 L575 0 L580 3 L584 -10 L588 6 L592 0 L607 0 Q620 -4 632 0 L750 0 L790 0 Q800 -3 810 0 L825 0 L830 3 L834 -10 L838 6 L842 0 L857 0 Q870 -4 882 0 L1000 0"/>
+      </circle>
+    </svg>
+  </div>
+
+  <nav class="top-nav">
+    <a href="library.html" class="active">Library</a>
+    <a href="about.html">About</a>
+    <a href="reading.html">Reading</a>
+    <a href="work.html">Work</a>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="page-meta">/ system.autopsies · 06</div>
+  <h1 class="reveal">The Library</h1>
+  <p class="page-lede reveal">Six systems examined in detail — what broke, at what layer, and what was missing from the start that nobody wrote down.</p>
+
+  <div class="autopsies">
+
+    <a class="a-card reveal" href="#">
+      <div class="a-meta">
+        <span>2024 · Ledger</span>
+        <span class="a-num">No. 01 / 06</span>
+      </div>
+      <h3 class="a-title">The 2019 ledger rewrite that collapsed by Friday</h3>
+      <p class="a-blurb">A fourteen‑month rebuild ran green tests and failed in seventy‑two hours. The cause was a single missing invariant about ordering.</p>
+      <span class="a-link">Read autopsy</span>
+    </a>
+
+    <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
+
+    <a class="a-card reveal" href="#">
+      <div class="a-meta">
+        <span>2023 · Identity</span>
+        <span class="a-num">No. 02 / 06</span>
+      </div>
+      <h3 class="a-title">A federated identity system that lied to itself</h3>
+      <p class="a-blurb">Six providers, one trust anchor, no canonical ordering of claims. It worked for two years — until a key rotation exposed the silent disagreement.</p>
+      <span class="a-link">Read autopsy</span>
+    </a>
+
+    <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
+
+    <a class="a-card reveal" href="#">
+      <div class="a-meta">
+        <span>2023 · Internal Tools</span>
+        <span class="a-num">No. 03 / 06</span>
+      </div>
+      <h3 class="a-title">Twelve engineers, eleven dashboards, one missing question</h3>
+      <p class="a-blurb">The tool was real and the dashboards were real. The question the tool was built to answer was never written down.</p>
+      <span class="a-link">Read autopsy</span>
+    </a>
+
+    <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
+
+    <a class="a-card reveal" href="#">
+      <div class="a-meta">
+        <span>2022 · Migration</span>
+        <span class="a-num">No. 04 / 06</span>
+      </div>
+      <h3 class="a-title">The database migration that rewrote history</h3>
+      <p class="a-blurb">A schema migration silently changed the meaning of timestamps. Three months later, every report in the company was wrong by one timezone.</p>
+      <span class="a-link">Read autopsy</span>
+    </a>
+
+    <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
+
+    <a class="a-card reveal" href="#">
+      <div class="a-meta">
+        <span>2022 · Governance</span>
+        <span class="a-num">No. 05 / 06</span>
+      </div>
+      <h3 class="a-title">A permissions model that trusted the wrong layer</h3>
+      <p class="a-blurb">Authorization lived in the UI. The API trusted every caller. A contractor found it in week two. The org found it in month fourteen.</p>
+      <span class="a-link">Read autopsy</span>
+    </a>
+
+    <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
+
+    <a class="a-card reveal" href="#">
+      <div class="a-meta">
+        <span>2021 · Observability</span>
+        <span class="a-num">No. 06 / 06</span>
+      </div>
+      <h3 class="a-title">The monitoring system that watched itself fail</h3>
+      <p class="a-blurb">Seventy-two dashboards, four alerting tiers, and a single point of failure in the metrics pipeline itself. When it broke, nobody knew anything was wrong.</p>
+      <span class="a-link">Read autopsy</span>
+    </a>
+
+  </div>
+
+  <div class="reading-cta reveal">
+    <p class="reading-cta-text">Looking for the books behind the thinking?</p>
+    <a class="reading-cta-link" href="reading.html">Reading list</a>
+  </div>
+
+</main>
+
+<footer class="bottom">
+  <div class="legal">© 2026 Ness Hub</div>
+</footer>
+
+<script>
+(function(){const c=document.getElementById('rain'),ctx=c.getContext('2d');const dpr=Math.min(devicePixelRatio||1,2);let drops;function resize(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';drops=Array.from({length:Math.ceil(c.width/(20*dpr))},()=>({x:Math.floor(Math.random()*c.width),y:Math.random()*c.height,v:0.5*dpr+Math.random()*0.3*dpr,hue:Math.random()<0.55?'terra':'aegean',len:6+Math.floor(Math.random()*10)}))}resize();addEventListener('resize',resize);function frame(){ctx.clearRect(0,0,c.width,c.height);for(const d of drops){d.y+=d.v;if(d.y-d.len*8*dpr>c.height){d.y=-10*dpr;d.x=Math.floor(Math.random()*c.width);d.hue=Math.random()<0.55?'terra':'aegean'}const base=d.hue==='terra'?'194,106,74':'43,95,138';for(let i=0;i<d.len;i++){ctx.fillStyle=`rgba(${base},${(1-i/d.len)*0.85})`;ctx.fillRect(d.x,d.y-i*8*dpr,1.5*dpr,1.5*dpr)}}requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame()})();
+(function(){const items=[...document.querySelectorAll('.reveal')];const io=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:0.05});items.forEach(it=>io.observe(it));items.filter(el=>el.getBoundingClientRect().top<innerHeight).forEach((el,i)=>setTimeout(()=>el.classList.add('in'),100+i*70))})();
+</script>
+</body>
+</html>

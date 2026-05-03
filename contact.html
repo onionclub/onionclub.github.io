@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Contact — Ness Hub</title>
+<style>
+@font-face{font-family:"Cinzel Decorative";src:url("assets/fonts/CinzelDecorative-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Cinzel Decorative";src:url("assets/fonts/CinzelDecorative-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Cinzel Decorative";src:url("assets/fonts/CinzelDecorative-Black.ttf") format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:"SUSE Mono";src:url("assets/fonts/SUSEMono-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"SUSE Mono";src:url("assets/fonts/SUSEMono-Italic-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+
+/* Heartbeat pulse between brand and nav */
+.header-pulse{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:0 8px;height:20px;overflow:visible;
+}
+.header-pulse svg{width:100%;height:20px}
+.header-pulse .pulse-line{
+  stroke:var(--terracotta);stroke-width:1;fill:none;
+  opacity:.4;
+}
+.header-pulse .pulse-dot{
+  fill:var(--terracotta);opacity:.7;
+  animation:h-pulse 3.6s ease-in-out infinite;
+}
+@keyframes h-pulse{
+  0%,100%{opacity:.25;r:1.8}
+  50%{opacity:.85;r:3}
+}
+</style>
+<style>
+:root{
+  --bone:#FCF9F2;--charcoal:#2A2622;--charcoal-soft:#5A544D;
+  --terracotta:#C26A4A;--terracotta-deep:#A85638;
+  --aegean:#2B5F8A;--aegean-deep:#21496B;
+  --hairline:rgba(42,38,34,0.18);
+  --font-display:"Cinzel Decorative",Georgia,serif;
+  --font-body:"SUSE Mono",system-ui,sans-serif;
+  --font-mono:"SUSE Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.6,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bone);color:var(--charcoal);
+  font-family:var(--font-body);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* Depth layers */
+.layer-marble{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('assets/marble-meander-bg.png') center/800px repeat;opacity:0.12;mix-blend-mode:multiply}
+.layer-mandala{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.layer-mandala img{width:160vmin;height:160vmin;object-fit:contain;opacity:0.12;mix-blend-mode:multiply;animation:r 240s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#rain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0.08}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse 1100px 400px at 18% 20%,rgba(120,118,110,0.06),transparent 60%),
+    radial-gradient(ellipse 800px 320px at 75% 55%,rgba(140,138,128,0.05),transparent 60%);
+  mix-blend-mode:multiply}
+main,header,footer{position:relative;z-index:10}
+
+/* Header */
+header.top{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;padding:16px 32px;
+  background:linear-gradient(to bottom,rgba(252,249,242,0.92),rgba(252,249,242,0));
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--charcoal)}
+.brand img{width:28px;height:28px;display:block;filter:contrast(1.1)}
+.brand-name{font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;line-height:1;white-space:nowrap}
+nav.top-nav{display:flex;gap:24px;align-items:center}
+nav.top-nav a{font-family:var(--font-mono);font-size:11px;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--charcoal);text-decoration:none;
+  border-bottom:1px solid transparent;padding-bottom:2px;transition:color 200ms var(--ease),border-color 200ms var(--ease)}
+nav.top-nav a:hover{color:var(--terracotta);border-color:var(--terracotta)}
+nav.top-nav a.cta{color:var(--terracotta)}
+nav.top-nav a.active{border-bottom-color:var(--aegean);color:var(--aegean)}
+
+/* Page */
+.page{
+  min-height:100vh;display:grid;place-items:center;
+  padding:120px 32px 80px;
+}
+.wink{
+  position:relative;background:var(--bone);
+  padding:64px 48px;border:1px solid var(--charcoal);
+  text-align:center;overflow:hidden;
+  max-width:720px;width:100%;
+}
+/* Meander borders */
+.wink::before,.wink::after{
+  content:"";position:absolute;left:0;right:0;height:14px;
+  background-image:linear-gradient(90deg,var(--aegean) 25%,transparent 25%,transparent 50%,var(--aegean) 50%,var(--aegean) 75%,transparent 75%);
+  background-size:24px 2px;background-repeat:repeat-x;opacity:.7;
+}
+.wink::before{top:14px}
+.wink::after{bottom:14px;transform:scaleX(-1)}
+
+.wink-meta{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.28em;color:var(--aegean);margin-bottom:12px;
+}
+.wink h2{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(40px,5vw,68px);line-height:.95;letter-spacing:-0.02em;
+  margin:0 0 14px;color:var(--charcoal);text-transform:uppercase;
+}
+.wink p.lede{
+  font-family:var(--font-display);font-style:italic;font-size:20px;
+  line-height:1.5;color:var(--charcoal-soft);margin:0 auto 28px;max-width:54ch;
+}
+.wink-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-body);font-weight:600;font-size:15px;
+  padding:14px 22px;cursor:pointer;
+  background:var(--aegean);color:var(--bone);border:1px solid var(--aegean);
+  transition:transform 250ms var(--ease),background 250ms var(--ease),box-shadow 250ms var(--ease);
+}
+.wink-cta:hover{
+  background:var(--aegean-deep);border-color:var(--aegean-deep);
+  transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(43,95,138,0.5);
+}
+.wink-form{
+  max-width:520px;margin:0 auto;text-align:left;
+  display:flex;flex-direction:column;gap:16px;
+}
+.wink-form label{
+  display:block;font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--aegean);margin-bottom:6px;
+}
+.wink-form input,.wink-form textarea{
+  width:100%;background:transparent;color:var(--charcoal);
+  font-family:var(--font-body);font-size:15px;
+  border:none;border-bottom:1px solid var(--hairline);padding:8px 2px;outline:none;
+  transition:border-color 200ms var(--ease);
+}
+.wink-form textarea{min-height:96px;resize:vertical}
+.wink-form input:focus,.wink-form textarea:focus{border-bottom-color:var(--aegean)}
+.wink-actions{display:flex;gap:12px;align-items:center;margin-top:6px}
+.wink-submit{
+  font-family:var(--font-body);font-weight:600;font-size:14px;
+  padding:12px 22px;cursor:pointer;
+  background:var(--aegean);color:var(--bone);border:1px solid var(--aegean);
+  transition:transform 200ms var(--ease),background 200ms var(--ease);
+}
+.wink-submit:hover{background:var(--aegean-deep);transform:translateY(-1px)}
+.wink-cancel{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--charcoal-soft);
+  background:none;border:none;cursor:pointer;padding:12px 6px;
+}
+.wink-cancel:hover{color:var(--terracotta)}
+.wink-sent{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--aegean);margin:0}
+.wink-reset{
+  margin-top:14px;font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--charcoal-soft);
+  background:none;border:none;cursor:pointer;
+}
+.wink-reset:hover{color:var(--terracotta)}
+
+/* Back link */
+.back{
+  display:inline-flex;align-items:center;gap:8px;margin-top:32px;
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;
+  color:var(--charcoal-soft);text-decoration:none;transition:color 200ms var(--ease);
+}
+.back:hover{color:var(--terracotta)}
+.back::before{content:"←"}
+
+footer.bottom{
+  position:relative;z-index:10;
+  padding:24px 32px 36px;max-width:960px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--hairline);
+}
+footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--charcoal-soft)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  #rain{display:none}.layer-mandala img{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="layer-marble" aria-hidden="true"></div>
+<div class="layer-mandala" aria-hidden="true"><img src="assets/logo-mandala-transparent.png" alt=""/></div>
+<canvas id="rain"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/logo-mandala-transparent.png" alt=""/><span class="brand-name">Ness · Hub</span></a>
+
+  <div class="header-pulse" aria-hidden="true">
+    <svg viewBox="0 0 1000 20" preserveAspectRatio="none">
+      <path class="pulse-line" d="M0 10 L40 10 Q50 7 60 10 L75 10 L80 13 L84 0 L88 16 L92 10 L107 10 Q120 6 132 10 L250 10 L290 10 Q300 7 310 10 L325 10 L330 13 L334 0 L338 16 L342 10 L357 10 Q370 6 382 10 L500 10 L540 10 Q550 7 560 10 L575 10 L580 13 L584 0 L588 16 L592 10 L607 10 Q620 6 632 10 L750 10 L790 10 Q800 7 810 10 L825 10 L830 13 L834 0 L838 16 L842 10 L857 10 Q870 6 882 10 L1000 10"/>
+      <circle class="pulse-dot" cx="0" cy="10" r="2">
+        <animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 L40 0 Q50 -3 60 0 L75 0 L80 3 L84 -10 L88 6 L92 0 L107 0 Q120 -4 132 0 L250 0 L290 0 Q300 -3 310 0 L325 0 L330 3 L334 -10 L338 6 L342 0 L357 0 Q370 -4 382 0 L500 0 L540 0 Q550 -3 560 0 L575 0 L580 3 L584 -10 L588 6 L592 0 L607 0 Q620 -4 632 0 L750 0 L790 0 Q800 -3 810 0 L825 0 L830 3 L834 -10 L838 6 L842 0 L857 0 Q870 -4 882 0 L1000 0"/>
+      </circle>
+    </svg>
+  </div>
+  
+  <nav class="top-nav">
+    <a href="library.html">Library</a>
+    <a href="about.html">About</a>
+    <a href="reading.html">Reading</a>
+    <a href="work.html">Work</a>
+    <a class="active" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div>
+    <div class="wink">
+      <div id="contactCta">
+        <div class="wink-meta">— Open channel —</div>
+        <h2>Write to me.</h2>
+        <p class="lede">I read everything. I reply to most things. Tell me what you took apart, what surprised you, and what you would rebuild.</p>
+        <button class="wink-cta" type="button" id="openContact">Write to me →</button>
+      </div>
+
+      <form class="wink-form" id="contactForm" hidden>
+        <div><label for="cf-name">Your name</label><input id="cf-name" type="text" autocomplete="name" required/></div>
+        <div><label for="cf-email">Email</label><input id="cf-email" type="email" autocomplete="email" required/></div>
+        <div><label for="cf-msg">What did you take apart?</label><textarea id="cf-msg" required></textarea></div>
+        <div class="wink-actions">
+          <button type="submit" class="wink-submit">Send</button>
+          <button type="button" class="wink-cancel" id="cancelContact">Cancel</button>
+        </div>
+      </form>
+
+      <div id="contactSent" hidden>
+        <p class="wink-sent">Received — I'll read it shortly.</p>
+        <button type="button" class="wink-reset" id="resetContact">Send another</button>
+      </div>
+    </div>
+    <a class="back" href="index.html">Back to library</a>
+  </div>
+</main>
+
+<footer class="bottom">
+  <div class="legal">© 2026 Ness Hub</div>
+  <a class="legal" href="mailto:NessConsulting@pm.me" style="text-decoration:none;color:var(--charcoal-soft)">NessConsulting@pm.me</a>
+</footer>
+
+<script>
+(function(){const c=document.getElementById('rain'),ctx=c.getContext('2d');const dpr=Math.min(devicePixelRatio||1,2);let drops;function resize(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';drops=Array.from({length:Math.ceil(c.width/(20*dpr))},()=>({x:Math.floor(Math.random()*c.width),y:Math.random()*c.height,v:0.5*dpr+Math.random()*0.3*dpr,hue:Math.random()<0.55?'terra':'aegean',len:6+Math.floor(Math.random()*10)}))}resize();addEventListener('resize',resize);function frame(){ctx.clearRect(0,0,c.width,c.height);for(const d of drops){d.y+=d.v;if(d.y-d.len*8*dpr>c.height){d.y=-10*dpr;d.x=Math.floor(Math.random()*c.width);d.hue=Math.random()<0.55?'terra':'aegean'}const base=d.hue==='terra'?'194,106,74':'43,95,138';for(let i=0;i<d.len;i++){ctx.fillStyle=`rgba(${base},${(1-i/d.len)*0.85})`;ctx.fillRect(d.x,d.y-i*8*dpr,1.5*dpr,1.5*dpr)}}requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame()})();
+
+(function(){
+  const cta=document.getElementById('contactCta'),form=document.getElementById('contactForm'),
+    sent=document.getElementById('contactSent'),open=document.getElementById('openContact'),
+    cancel=document.getElementById('cancelContact'),reset=document.getElementById('resetContact');
+  if(!cta||!form)return;
+  open.addEventListener('click',()=>{cta.hidden=true;form.hidden=false;sent.hidden=true;setTimeout(()=>document.getElementById('cf-name').focus(),50)});
+  cancel.addEventListener('click',()=>{cta.hidden=false;form.hidden=true;sent.hidden=true});
+  form.addEventListener('submit',e=>{e.preventDefault();form.hidden=true;sent.hidden=false});
+  reset.addEventListener('click',()=>{cta.hidden=false;form.hidden=true;sent.hidden=true;form.reset()});
+})();
+</script>
+</body>
+</html>
