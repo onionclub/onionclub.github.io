@@ -1,0 +1,14 @@
+[hidden]{display:none!important}
+:where(a,button,input,textarea,select):focus-visible{outline:2px solid #2B5F8A;outline-offset:4px}
+.top-nav{scrollbar-width:none;-ms-overflow-style:none}
+.top-nav::-webkit-scrollbar{display:none}
+@media(max-width:680px){
+  header.top{padding:11px 10px!important}
+  .header-pulse{display:none!important}
+  .brand{flex:0 0 auto}
+  .brand img{width:20px!important;height:20px!important}
+  .brand-name{display:none!important}
+  .top-nav{flex:1;min-width:0;display:flex!important;justify-content:flex-start!important;gap:18px!important;margin-left:12px!important;overflow-x:auto!important;overscroll-behavior-inline:contain;scroll-padding-inline:14px;padding:4px 14px 5px 0}
+  .top-nav a{flex:0 0 auto;white-space:nowrap;font-size:9px!important;letter-spacing:.12em!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}

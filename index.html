@@ -294,6 +294,7 @@ nav.top-nav a.active{border-bottom-color:var(--aegean);color:var(--aegean)}
   transition:text-shadow 200ms var(--ease);
 }
 .lib-card:hover .lib-title{text-shadow:0 0 1px var(--aegean)}
+.lib-link.forthcoming::after{content:""}
 .lib-blurb{
   font-family:var(--font-body);font-size:13.5px;line-height:1.5;
   color:var(--charcoal);opacity:.82;margin:0;
@@ -357,6 +358,13 @@ footer.bottom .legal{
 }
 </style>
 
+<style>
+.hero{min-height:68vh}.hero-inner{padding-top:86px;padding-bottom:54px}.hero-bio p{max-width:55ch}.hero-tags{max-width:760px}.frieze-wrap{position:relative;margin-top:10px}.frieze-wrap::after{content:"ENTRANCE / LOWER GALLERY";position:absolute;right:32px;top:-18px;color:var(--aegean);font:600 9px/1 var(--font-mono);letter-spacing:.2em}.museum-pin{border-top:1px solid var(--hairline)}
+@media(max-width:720px){.hero{min-height:760px;padding-inline:24px;align-items:start}.hero-inner{padding-top:96px}.ego{font-size:clamp(104px,34vw,148px)}.hero-bio{margin-top:28px}.hero-bio p{font-size:14px;line-height:1.66}.hero-tags{gap:20px 28px;margin-top:28px}.scroll-cue{left:24px}.frieze-wrap{padding-inline:24px}.frieze-wrap::after{display:none}.museum-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px}.museum-head h2{font-size:clamp(52px,17vw,76px)}.museum-head .head-meta{max-width:14ch;text-align:right}.museum-sub{font-size:17px;line-height:1.45}.track-frame{padding-top:24px}}
+</style>
+<style>@media(max-width:720px){.hero{min-height:690px}}</style>
+<link rel="icon" href="assets/logo-mandala-transparent.png"/>
+<link rel="stylesheet" href="assets/site-shell.css"/>
 </head>
 <body>
 
@@ -391,6 +399,7 @@ footer.bottom .legal{
     <a href="about.html">About</a>
     <a href="reading.html">Reading</a>
     <a href="work.html">Work</a>
+    <a href="portfolio.html">Portfolio</a>
     <a class="cta" href="contact.html">Contact</a>
   </nav>
 </header>
@@ -432,7 +441,7 @@ footer.bottom .legal{
       <div class="track-frame">
         <div class="track" id="track">
 
-          <a class="lib-card" href="#">
+          <article class="lib-card">
             <div class="lib-image" aria-hidden="true">
               <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.2">
                 <rect x="8" y="8" width="64" height="44"></rect>
@@ -446,10 +455,10 @@ footer.bottom .legal{
             <div class="lib-meta-row"><span>2024 · Ledger</span><span class="num">No. 01 / 06</span></div>
             <h3 class="lib-title">The 2019 ledger rewrite that collapsed by Friday</h3>
             <p class="lib-blurb">A fourteen‑month rebuild ran green tests and failed in seventy‑two hours. The cause was a single missing invariant about ordering.</p>
-            <span class="lib-link">Read autopsy</span>
-          </a>
+            <span class="lib-link forthcoming">Archive entry / forthcoming</span>
+          </article>
 
-          <a class="lib-card" href="#">
+          <article class="lib-card">
             <div class="lib-image" aria-hidden="true">
               <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.2">
                 <circle cx="40" cy="14" r="5"></circle><circle cx="14" cy="46" r="5"></circle><circle cx="66" cy="46" r="5"></circle>
@@ -461,10 +470,10 @@ footer.bottom .legal{
             <div class="lib-meta-row"><span>2023 · Identity</span><span class="num">No. 02 / 06</span></div>
             <h3 class="lib-title">A federated identity system that lied to itself</h3>
             <p class="lib-blurb">Six providers, one trust anchor, no canonical ordering of claims. It worked for two years — until a key rotation exposed the silent disagreement.</p>
-            <span class="lib-link">Read autopsy</span>
-          </a>
+            <span class="lib-link forthcoming">Archive entry / forthcoming</span>
+          </article>
 
-          <a class="lib-card" href="#">
+          <article class="lib-card">
             <div class="lib-image" aria-hidden="true">
               <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.2">
                 <rect x="6" y="6" width="32" height="22"></rect><rect x="42" y="6" width="32" height="22"></rect>
@@ -477,10 +486,10 @@ footer.bottom .legal{
             <div class="lib-meta-row"><span>2023 · Internal Tools</span><span class="num">No. 03 / 06</span></div>
             <h3 class="lib-title">Twelve engineers, eleven dashboards, one missing question</h3>
             <p class="lib-blurb">The tool was real and the dashboards were real. The question the tool was built to answer was never written down.</p>
-            <span class="lib-link">Read autopsy</span>
-          </a>
+            <span class="lib-link forthcoming">Archive entry / forthcoming</span>
+          </article>
 
-          <a class="lib-card" href="#">
+          <article class="lib-card">
             <div class="lib-image" aria-hidden="true">
               <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.2">
                 <rect x="10" y="10" width="60" height="40" rx="2"></rect>
@@ -493,10 +502,10 @@ footer.bottom .legal{
             <div class="lib-meta-row"><span>2022 · Migration</span><span class="num">No. 04 / 06</span></div>
             <h3 class="lib-title">The database migration that rewrote history</h3>
             <p class="lib-blurb">A schema migration silently changed the meaning of timestamps. Three months later, every report in the company was wrong by one timezone.</p>
-            <span class="lib-link">Read autopsy</span>
-          </a>
+            <span class="lib-link forthcoming">Archive entry / forthcoming</span>
+          </article>
 
-          <a class="lib-card" href="#">
+          <article class="lib-card">
             <div class="lib-image" aria-hidden="true">
               <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.2">
                 <path d="M12 50 L12 16 L40 8 L68 16 L68 50"></path>
@@ -509,10 +518,10 @@ footer.bottom .legal{
             <div class="lib-meta-row"><span>2022 · Governance</span><span class="num">No. 05 / 06</span></div>
             <h3 class="lib-title">A permissions model that trusted the wrong layer</h3>
             <p class="lib-blurb">Authorization lived in the UI. The API trusted every caller. A contractor found it in week two. The org found it in month fourteen.</p>
-            <span class="lib-link">Read autopsy</span>
-          </a>
+            <span class="lib-link forthcoming">Archive entry / forthcoming</span>
+          </article>
 
-          <a class="lib-card" href="#">
+          <article class="lib-card">
             <div class="lib-image" aria-hidden="true">
               <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.2">
                 <circle cx="40" cy="30" r="20"></circle>
@@ -525,8 +534,8 @@ footer.bottom .legal{
             <div class="lib-meta-row"><span>2021 · Observability</span><span class="num">No. 06 / 06</span></div>
             <h3 class="lib-title">The monitoring system that watched itself fail</h3>
             <p class="lib-blurb">Seventy-two dashboards, four alerting tiers, and a single point of failure in the metrics pipeline itself. When it broke, nobody knew anything was wrong.</p>
-            <span class="lib-link">Read autopsy</span>
-          </a>
+            <span class="lib-link forthcoming">Archive entry / forthcoming</span>
+          </article>
 
           <div class="track-end">end of corridor</div>
         </div>
@@ -669,4 +678,5 @@ footer.bottom .legal{
 </script>
 
 
+<script src="assets/site-shell.js"></script>
 </body></html>

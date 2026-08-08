@@ -1,0 +1,1 @@
+(()=>{const active=document.querySelector('.top-nav a[aria-current="page"],.top-nav a.active');if(active&&matchMedia('(max-width:680px)').matches){requestAnimationFrame(()=>active.scrollIntoView({inline:'center',block:'nearest'}));}})();

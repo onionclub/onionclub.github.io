@@ -29,6 +29,8 @@
   0%,100%{opacity:.25;r:1.8}
   50%{opacity:.85;r:3}
 }
+.page{max-width:1120px;padding-top:142px;counter-reset:about-section}.page>h1{max-width:820px;margin-left:190px;margin-bottom:72px}.section-block{position:relative;max-width:930px;padding-left:190px;counter-increment:about-section}.section-block::before{content:"0" counter(about-section) " /";position:absolute;left:0;top:12px;color:var(--aegean);font:600 10px/1.4 var(--font-mono);letter-spacing:.24em}.section-block::after{content:"";position:absolute;left:64px;top:18px;width:88px;height:1px;background:var(--hairline)}.section-block h2{font-size:clamp(34px,4vw,54px);max-width:15ch;margin-bottom:24px}.section-block p{max-width:66ch;line-height:1.72}.section-block p:last-child{margin-top:28px;padding-left:20px;border-left:1px solid var(--terracotta);color:var(--charcoal-soft)}.divider{max-width:930px;margin-block:48px 52px;margin-left:0}.back{margin-left:190px}
+@media(max-width:760px){.page{padding:108px 24px 70px}.page>h1{margin-left:0;margin-bottom:58px;font-size:clamp(54px,18vw,84px)}.section-block{padding-left:0}.section-block::before{position:static;display:block;margin-bottom:14px}.section-block::after{left:54px;top:7px;width:54px}.section-block h2{font-size:clamp(32px,10vw,44px);line-height:1.05;margin-bottom:24px}.section-block p{font-size:15px;line-height:1.72}.section-block p:last-child{padding-left:16px}.divider{margin-block:38px 42px}.back{margin-left:0}}
 </style>
 <style>
 :root{
@@ -123,6 +125,8 @@ nav.top-nav a.active{border-bottom-color:var(--aegean);color:var(--aegean)}
   #rain{display:none}.layer-mandala img{animation:none}
 }
 </style>
+<link rel="icon" href="assets/logo-mandala-transparent.png"/>
+<link rel="stylesheet" href="assets/site-shell.css"/>
 </head>
 <body>
 
@@ -147,6 +151,7 @@ nav.top-nav a.active{border-bottom-color:var(--aegean);color:var(--aegean)}
     <a href="about.html" class="active">About</a>
     <a href="reading.html">Reading</a>
     <a href="work.html">Work</a>
+    <a href="portfolio.html">Portfolio</a>
     <a class="cta" href="contact.html">Contact</a>
   </nav>
 </header>
@@ -186,9 +191,8 @@ nav.top-nav a.active{border-bottom-color:var(--aegean);color:var(--aegean)}
   <div class="section-block reveal">
     <h2>What I Do Now</h2>
     <p>Stilled. is a suite of precision instruments for the examined life — structured inquiry into the patterns running attention, belief, and behavior at a level most people don't look at. Not wellness.</p>
-    <p>Ghost Security Services is boutique threat intelligence and cybersecurity consulting. Small engagement count, full attention per client.</p>
-    <p>Through my agency: AI-integrated platforms, full-stack systems, agent architectures. Built once, built right.</p>
-    <p>A small number of private advisory engagements each year, for someone at a real threshold who needs the actual problem named. <span class="accent">Not managed. Named.</span></p>
+    <p>Ghost Security Services is my cybersecurity practice — focused work in security analysis, investigation, architecture, and technical problem-solving.</p>
+    <p>I also build systems with AI-assisted workflows, specialist agents, and modern development tools when the problem calls for it.</p>
     <p>If you're lost in complexity, find what nobody wrote down. That's almost always the first move.</p>
   </div>
 
@@ -201,5 +205,6 @@ nav.top-nav a.active{border-bottom-color:var(--aegean);color:var(--aegean)}
 // Reveal
 (function(){const items=[...document.querySelectorAll('.reveal')];const io=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:0.05});items.forEach(it=>io.observe(it));items.filter(el=>el.getBoundingClientRect().top<innerHeight).forEach((el,i)=>setTimeout(()=>el.classList.add('in'),100+i*70))})();
 </script>
+<script src="assets/site-shell.js"></script>
 </body>
 </html>

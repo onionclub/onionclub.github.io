@@ -195,6 +195,12 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
   #rain{display:none}.layer-mandala img{animation:none}
 }
 </style>
+<style>
+.page{max-width:none;padding-left:max(32px,calc((100vw - 1180px)/2));padding-right:0}.page>h1,.page>.page-meta,.page>.page-lede{max-width:760px}.gallery-guide{display:grid;grid-template-columns:auto minmax(80px,240px) auto;align-items:center;gap:14px;width:min(560px,calc(100vw - 64px));margin:42px 0 18px;color:var(--aegean);font:600 10px/1.4 var(--font-mono);letter-spacing:.2em;text-transform:uppercase}.gallery-guide i{height:1px;background:var(--hairline);position:relative}.gallery-guide i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--aegean);border-right:1px solid var(--aegean);transform:rotate(45deg)}.autopsies{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:0 max(32px,calc((100vw - 1180px)/2)) 28px 0;scrollbar-width:thin;scrollbar-color:var(--aegean) transparent}.a-card{flex:0 0 430px;min-height:470px;padding:34px;display:flex;flex-direction:column;scroll-snap-align:start;background:rgba(252,249,242,.76)}.a-title{font-size:clamp(28px,2.8vw,40px)}.a-blurb{font-size:14px;line-height:1.65}.a-link{margin-top:auto}.autopsies-trace{flex:0 0 86px;height:auto;min-height:470px}.autopsies-trace .line{height:68%}.reading-cta{max-width:1180px;margin-right:max(32px,calc((100vw - 1180px)/2));border-top:1px solid var(--hairline);padding-top:34px}.back{margin-top:52px}
+@media(max-width:720px){.page{padding:108px 0 64px 24px}.page>h1,.page>.page-meta,.page>.page-lede{padding-right:24px}.page h1{font-size:clamp(54px,17vw,76px)}.page-lede{font-size:18px;line-height:1.5}.gallery-guide{width:calc(100vw - 48px);margin-top:34px}.autopsies{padding-right:24px}.a-card{flex-basis:84vw;min-height:430px;padding:28px 26px}.a-title{font-size:30px}.autopsies-trace{flex-basis:54px;min-height:430px}.reading-cta{margin-right:24px;display:block}.reading-cta-link{margin-top:18px}.back{margin-left:0}}
+</style>
+<link rel="icon" href="assets/logo-mandala-transparent.png"/>
+<link rel="stylesheet" href="assets/site-shell.css"/>
 </head>
 <body>
 
@@ -219,6 +225,7 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
     <a href="about.html">About</a>
     <a href="reading.html">Reading</a>
     <a href="work.html">Work</a>
+    <a href="portfolio.html">Portfolio</a>
     <a class="cta" href="contact.html">Contact</a>
   </nav>
 </header>
@@ -228,77 +235,78 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
   <h1 class="reveal">The Library</h1>
   <p class="page-lede reveal">Six systems examined in detail — what broke, at what layer, and what was missing from the start that nobody wrote down.</p>
 
+  <div class="gallery-guide" aria-hidden="true"><span>Walk the gallery</span><i></i><span>01—06</span></div>
   <div class="autopsies">
 
-    <a class="a-card reveal" href="#">
+    <article class="a-card reveal">
       <div class="a-meta">
         <span>2024 · Ledger</span>
         <span class="a-num">No. 01 / 06</span>
       </div>
       <h3 class="a-title">The 2019 ledger rewrite that collapsed by Friday</h3>
       <p class="a-blurb">A fourteen‑month rebuild ran green tests and failed in seventy‑two hours. The cause was a single missing invariant about ordering.</p>
-      <span class="a-link">Read autopsy</span>
-    </a>
+      <span class="a-link">Archive entry / forthcoming</span>
+    </article>
 
     <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
 
-    <a class="a-card reveal" href="#">
+    <article class="a-card reveal">
       <div class="a-meta">
         <span>2023 · Identity</span>
         <span class="a-num">No. 02 / 06</span>
       </div>
       <h3 class="a-title">A federated identity system that lied to itself</h3>
       <p class="a-blurb">Six providers, one trust anchor, no canonical ordering of claims. It worked for two years — until a key rotation exposed the silent disagreement.</p>
-      <span class="a-link">Read autopsy</span>
-    </a>
+      <span class="a-link">Archive entry / forthcoming</span>
+    </article>
 
     <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
 
-    <a class="a-card reveal" href="#">
+    <article class="a-card reveal">
       <div class="a-meta">
         <span>2023 · Internal Tools</span>
         <span class="a-num">No. 03 / 06</span>
       </div>
       <h3 class="a-title">Twelve engineers, eleven dashboards, one missing question</h3>
       <p class="a-blurb">The tool was real and the dashboards were real. The question the tool was built to answer was never written down.</p>
-      <span class="a-link">Read autopsy</span>
-    </a>
+      <span class="a-link">Archive entry / forthcoming</span>
+    </article>
 
     <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
 
-    <a class="a-card reveal" href="#">
+    <article class="a-card reveal">
       <div class="a-meta">
         <span>2022 · Migration</span>
         <span class="a-num">No. 04 / 06</span>
       </div>
       <h3 class="a-title">The database migration that rewrote history</h3>
       <p class="a-blurb">A schema migration silently changed the meaning of timestamps. Three months later, every report in the company was wrong by one timezone.</p>
-      <span class="a-link">Read autopsy</span>
-    </a>
+      <span class="a-link">Archive entry / forthcoming</span>
+    </article>
 
     <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
 
-    <a class="a-card reveal" href="#">
+    <article class="a-card reveal">
       <div class="a-meta">
         <span>2022 · Governance</span>
         <span class="a-num">No. 05 / 06</span>
       </div>
       <h3 class="a-title">A permissions model that trusted the wrong layer</h3>
       <p class="a-blurb">Authorization lived in the UI. The API trusted every caller. A contractor found it in week two. The org found it in month fourteen.</p>
-      <span class="a-link">Read autopsy</span>
-    </a>
+      <span class="a-link">Archive entry / forthcoming</span>
+    </article>
 
     <div class="autopsies-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
 
-    <a class="a-card reveal" href="#">
+    <article class="a-card reveal">
       <div class="a-meta">
         <span>2021 · Observability</span>
         <span class="a-num">No. 06 / 06</span>
       </div>
       <h3 class="a-title">The monitoring system that watched itself fail</h3>
       <p class="a-blurb">Seventy-two dashboards, four alerting tiers, and a single point of failure in the metrics pipeline itself. When it broke, nobody knew anything was wrong.</p>
-      <span class="a-link">Read autopsy</span>
-    </a>
+      <span class="a-link">Archive entry / forthcoming</span>
+    </article>
 
   </div>
 
@@ -317,5 +325,6 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
 (function(){const c=document.getElementById('rain'),ctx=c.getContext('2d');const dpr=Math.min(devicePixelRatio||1,2);let drops;function resize(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';drops=Array.from({length:Math.ceil(c.width/(20*dpr))},()=>({x:Math.floor(Math.random()*c.width),y:Math.random()*c.height,v:0.5*dpr+Math.random()*0.3*dpr,hue:Math.random()<0.55?'terra':'aegean',len:6+Math.floor(Math.random()*10)}))}resize();addEventListener('resize',resize);function frame(){ctx.clearRect(0,0,c.width,c.height);for(const d of drops){d.y+=d.v;if(d.y-d.len*8*dpr>c.height){d.y=-10*dpr;d.x=Math.floor(Math.random()*c.width);d.hue=Math.random()<0.55?'terra':'aegean'}const base=d.hue==='terra'?'194,106,74':'43,95,138';for(let i=0;i<d.len;i++){ctx.fillStyle=`rgba(${base},${(1-i/d.len)*0.85})`;ctx.fillRect(d.x,d.y-i*8*dpr,1.5*dpr,1.5*dpr)}}requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame()})();
 (function(){const items=[...document.querySelectorAll('.reveal')];const io=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:0.05});items.forEach(it=>io.observe(it));items.filter(el=>el.getBoundingClientRect().top<innerHeight).forEach((el,i)=>setTimeout(()=>el.classList.add('in'),100+i*70))})();
 </script>
+<script src="assets/site-shell.js"></script>
 </body>
 </html>

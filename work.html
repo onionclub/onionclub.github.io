@@ -172,6 +172,12 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
   #rain{display:none}.layer-mandala img{animation:none}
 }
 </style>
+<style>
+.page{max-width:1180px}.page-lede{max-width:650px}.fork-label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin:46px 0 18px;color:var(--aegean);font:600 10px/1.4 var(--font-mono);letter-spacing:.22em;text-transform:uppercase}.fork-label i{height:1px;background:linear-gradient(90deg,var(--aegean),var(--hairline),var(--terracotta))}.ventures{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:0;align-items:stretch}.ventures-trace{height:auto;min-height:100%;display:grid;place-items:center}.ventures-trace .line{height:68%;background:linear-gradient(var(--aegean),var(--hairline),var(--terracotta))}.v-card{min-height:390px;padding:38px 40px;isolation:isolate;background:rgba(252,249,242,.75)}.v-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22}.v-card:first-child::after{background:linear-gradient(90deg,transparent 0 78%,rgba(43,95,138,.13) 78% 78.4%,transparent 78.4%),linear-gradient(0deg,transparent 0 34%,rgba(43,95,138,.12) 34% 34.4%,transparent 34.4%)}.v-card:last-child::after{background:radial-gradient(circle at 78% 32%,transparent 0 48px,rgba(194,106,74,.18) 49px 50px,transparent 51px 74px,rgba(194,106,74,.1) 75px 76px,transparent 77px)}.v-card:first-child .v-name{color:var(--aegean-deep)}.v-card:last-child .v-name{color:var(--terracotta-deep)}.v-name{font-size:clamp(34px,3.6vw,52px);max-width:10ch;margin-top:auto}.v-desc{max-width:38ch}.back{margin-top:56px}
+@media(max-width:760px){.page{padding:112px 24px 70px}.page h1{font-size:clamp(52px,17vw,76px)}.page-lede{font-size:18px;line-height:1.5}.fork-label{margin-top:38px}.ventures{grid-template-columns:1fr}.ventures-trace{height:58px;min-height:58px}.ventures-trace .line{height:100%}.v-card{min-height:340px;padding:28px 24px 28px 62px}.v-name{font-size:38px}.v-desc{font-size:14px}.fork-label span:last-child{display:none}}
+</style>
+<link rel="icon" href="assets/logo-mandala-transparent.png"/>
+<link rel="stylesheet" href="assets/site-shell.css"/>
 </head>
 <body>
 
@@ -196,6 +202,7 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
     <a href="about.html">About</a>
     <a href="reading.html">Reading</a>
     <a href="work.html" class="active">Work</a>
+    <a href="portfolio.html">Portfolio</a>
     <a class="cta" href="contact.html">Contact</a>
   </nav>
 </header>
@@ -203,10 +210,11 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
 <main class="page">
   <div class="page-meta">/ ventures · 02</div>
   <h1 class="reveal">My Work</h1>
-  <p class="page-lede reveal">Active ventures and ongoing consultancy. Each one represents a different way of thinking about systems — building, securing, or stilling them.</p>
+  <p class="page-lede reveal">TWO OUTWARD PRACTICES. ONE CONCERNED WITH SYSTEMS, SECURITY, AND INVESTIGATION. THE OTHER WITH CONSCIOUSNESS, PHILOSOPHY, AND THE EXAMINED LIFE.</p>
 
+  <div class="fork-label" aria-hidden="true"><span>NESS</span><i></i><span>two outward practices</span></div>
   <div class="ventures">
-    <a class="v-card reveal" href="https://ashersec.com" target="_blank" rel="noopener">
+    <a class="v-card reveal" href="https://ashersec.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ghost Security Services (opens in a new tab)">
       <svg class="v-key" viewBox="0 0 24 56" aria-hidden="true">
         <path d="M22 2 H2 V54 M2 44 H16 V10 H6 V36 H12" stroke="currentColor" stroke-width="1.5" fill="none"/>
       </svg>
@@ -214,12 +222,12 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
         <path d="M0 12 H190 V4 H30 V8 H160" stroke="currentColor" stroke-width="1.2" fill="none"/>
       </svg>
       <div class="v-name">Ghost Security Services</div>
-      <p class="v-desc">Cybersecurity consulting &amp; insights. Penetration testing, architecture review, and incident response for organisations that build critical systems.</p>
+      <p class="v-desc">My cybersecurity practice — security analysis, investigation, architecture, and technical work.</p>
     </a>
 
     <div class="ventures-trace" aria-hidden="true"><div class="line"></div><div class="dot"></div></div>
 
-    <a class="v-card reveal" href="https://stilled.me" target="_blank" rel="noopener">
+    <a class="v-card reveal" href="https://stilled.page/" target="_blank" rel="noopener noreferrer" aria-label="Visit Stilled. (opens in a new tab)">
       <svg class="v-key" viewBox="0 0 24 56" aria-hidden="true">
         <path d="M22 2 H2 V54 M2 44 H16 V10 H6 V36 H12" stroke="currentColor" stroke-width="1.5" fill="none"/>
       </svg>
@@ -227,7 +235,7 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
         <path d="M0 12 H190 V4 H30 V8 H160" stroke="currentColor" stroke-width="1.2" fill="none"/>
       </svg>
       <div class="v-name">Stilled.</div>
-      <p class="v-desc">Mindfulness, essays, lectures, book notes. A practice of slowing down to see what is actually there — and writing about it.</p>
+      <p class="v-desc">My home for consciousness, spirituality, philosophy, manifestation, writing, and deeper questions about life.</p>
     </a>
   </div>
 
@@ -243,5 +251,6 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
 (function(){const c=document.getElementById('rain'),ctx=c.getContext('2d');const dpr=Math.min(devicePixelRatio||1,2);let drops;function resize(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';drops=Array.from({length:Math.ceil(c.width/(20*dpr))},()=>({x:Math.floor(Math.random()*c.width),y:Math.random()*c.height,v:0.5*dpr+Math.random()*0.3*dpr,hue:Math.random()<0.55?'terra':'aegean',len:6+Math.floor(Math.random()*10)}))}resize();addEventListener('resize',resize);function frame(){ctx.clearRect(0,0,c.width,c.height);for(const d of drops){d.y+=d.v;if(d.y-d.len*8*dpr>c.height){d.y=-10*dpr;d.x=Math.floor(Math.random()*c.width);d.hue=Math.random()<0.55?'terra':'aegean'}const base=d.hue==='terra'?'194,106,74':'43,95,138';for(let i=0;i<d.len;i++){ctx.fillStyle=`rgba(${base},${(1-i/d.len)*0.85})`;ctx.fillRect(d.x,d.y-i*8*dpr,1.5*dpr,1.5*dpr)}}requestAnimationFrame(frame)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame()})();
 (function(){const items=[...document.querySelectorAll('.reveal')];const io=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:0.05});items.forEach(it=>io.observe(it));items.filter(el=>el.getBoundingClientRect().top<innerHeight).forEach((el,i)=>setTimeout(()=>el.classList.add('in'),100+i*70))})();
 </script>
+<script src="assets/site-shell.js"></script>
 </body>
 </html>

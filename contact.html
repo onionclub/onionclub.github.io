@@ -184,6 +184,12 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
   #rain{display:none}.layer-mandala img{animation:none}
 }
 </style>
+<style>
+.page{min-height:calc(100vh - 88px);padding:120px 24px 70px;display:grid;place-items:center}.wink{width:min(760px,100%);padding:72px 72px 58px;background:rgba(252,249,242,.78)}.wink h2{font-size:clamp(54px,7vw,86px);margin-bottom:20px}.wink p.lede{max-width:42ch;margin-inline:auto;line-height:1.55}.wink-cta{margin-top:28px}.wink-form{gap:22px;text-align:left}.wink-form label{display:block;margin-bottom:2px}.wink-form input,.wink-form textarea{padding:10px 0 12px;transition:border-color 180ms var(--ease),background 180ms var(--ease)}.wink-form input:user-invalid,.wink-form textarea:user-invalid{border-bottom-color:var(--terracotta);background:linear-gradient(to top,rgba(194,106,74,.05),transparent 42%)}.wink-actions{padding-top:6px}.back{margin-top:24px}
+@media(max-width:680px){.page{padding:88px 16px 46px;align-items:start}.wink{padding:64px 28px 44px}.wink h2{font-size:clamp(46px,15vw,62px)}.wink p.lede{font-size:18px;line-height:1.52}.wink-cta{width:100%}.wink-form{gap:18px}.wink-actions{display:grid;grid-template-columns:1fr auto}.wink-submit{min-height:48px}.back{margin-left:8px}}
+</style>
+<link rel="icon" href="assets/logo-mandala-transparent.png"/>
+<link rel="stylesheet" href="assets/site-shell.css"/>
 </head>
 <body>
 
@@ -208,6 +214,7 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
     <a href="about.html">About</a>
     <a href="reading.html">Reading</a>
     <a href="work.html">Work</a>
+    <a href="portfolio.html">Portfolio</a>
     <a class="active" href="contact.html">Contact</a>
   </nav>
 </header>
@@ -227,14 +234,15 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
         <div><label for="cf-email">Email</label><input id="cf-email" type="email" autocomplete="email" required/></div>
         <div><label for="cf-msg">What did you take apart?</label><textarea id="cf-msg" required></textarea></div>
         <div class="wink-actions">
-          <button type="submit" class="wink-submit">Send</button>
+          <button type="submit" class="wink-submit">Open email draft</button>
           <button type="button" class="wink-cancel" id="cancelContact">Cancel</button>
         </div>
       </form>
 
       <div id="contactSent" hidden>
-        <p class="wink-sent">Received — I'll read it shortly.</p>
-        <button type="button" class="wink-reset" id="resetContact">Send another</button>
+        <p class="wink-sent">Your mail app should have opened. Nothing is sent until you send the draft.</p>
+        <p><a href="mailto:NessConsulting@pm.me">Email NessConsulting@pm.me directly</a></p>
+        <button type="button" class="wink-reset" id="resetContact">Write another</button>
       </div>
     </div>
     <a class="back" href="index.html">Back to library</a>
@@ -256,9 +264,20 @@ footer.bottom .legal{font-family:var(--font-mono);font-size:10px;font-weight:500
   if(!cta||!form)return;
   open.addEventListener('click',()=>{cta.hidden=true;form.hidden=false;sent.hidden=true;setTimeout(()=>document.getElementById('cf-name').focus(),50)});
   cancel.addEventListener('click',()=>{cta.hidden=false;form.hidden=true;sent.hidden=true});
-  form.addEventListener('submit',e=>{e.preventDefault();form.hidden=true;sent.hidden=false});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    const name=document.getElementById('cf-name').value.trim();
+    const email=document.getElementById('cf-email').value.trim();
+    const message=document.getElementById('cf-msg').value.trim();
+    const subject=encodeURIComponent('Ness Hub note from '+name);
+    const body=encodeURIComponent(message+'\n\nFrom: '+name+'\nReply to: '+email);
+    window.location.href='mailto:NessConsulting@pm.me?subject='+subject+'&body='+body;
+    form.hidden=true;sent.hidden=false;
+  });
   reset.addEventListener('click',()=>{cta.hidden=false;form.hidden=true;sent.hidden=true;form.reset()});
 })();
 </script>
+<script src="assets/site-shell.js"></script>
 </body>
 </html>

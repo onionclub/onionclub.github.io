@@ -212,6 +212,12 @@ a.book-row{text-decoration:none;color:inherit;display:flex}
   #rain{display:none}.layer-mandala img{animation:none}
 }
 </style>
+<style>
+.page{max-width:1180px;padding-top:138px}.page h1{font-size:clamp(62px,7vw,92px)}.search-wrap{margin-top:34px}.search-input{padding:17px 20px}.tabs{padding-bottom:18px;border-bottom:1px solid var(--hairline);margin-bottom:18px}.book-grid{gap:1px 24px}.book-row{padding:17px 14px;background:rgba(252,249,242,.62);border-top:1px solid var(--hairline)}.book-category{font:600 9px/1.3 var(--font-mono);text-transform:uppercase;letter-spacing:.18em;color:var(--terracotta);margin-bottom:5px}.book-title{line-height:1.18}.book-author{margin-top:5px}.book-cover{width:56px;height:74px}
+@media(max-width:720px){.page{padding:104px 20px 68px}.page h1{font-size:clamp(54px,17vw,74px)}.page-sub{font-size:11px;margin-bottom:24px}.search-wrap{margin:0 0 16px}.search-input{font-size:13px;padding:14px}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:14px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{font-size:10px;padding:8px 13px}.book-grid{gap:0}.book-row{padding:16px 8px;gap:14px}.book-cover{width:52px;height:68px}.book-title{font-size:18px}.book-author{font-size:11px}.book-tip{max-height:none;opacity:1;font-size:11px}.book-row:hover{transform:none;box-shadow:none}}
+</style>
+<link rel="icon" href="assets/logo-mandala-transparent.png"/>
+<link rel="stylesheet" href="assets/site-shell.css"/>
 </head>
 <body>
 
@@ -236,6 +242,7 @@ a.book-row{text-decoration:none;color:inherit;display:flex}
     <a href="about.html">About</a>
     <a href="reading.html" class="active">Reading</a>
     <a href="work.html">Work</a>
+    <a href="portfolio.html">Portfolio</a>
     <a class="cta" href="contact.html">Contact</a>
   </nav>
 </header>
@@ -347,6 +354,7 @@ a.book-row{text-decoration:none;color:inherit;display:flex}
       const inner=`
           <div class="book-cover">${makeCover(b.t)}</div>
           <div class="book-info">
+            <div class="book-category">${b.c}</div>
             <div class="book-title">${b.t}</div>
             ${b.a?`<div class="book-author">${b.a}</div>`:''}
             ${b.d?`<div class="book-tip">${b.d}</div>`:''}
@@ -362,5 +370,6 @@ a.book-row{text-decoration:none;color:inherit;display:flex}
   render();
 })();
 </script>
+<script src="assets/site-shell.js"></script>
 </body>
 </html>
